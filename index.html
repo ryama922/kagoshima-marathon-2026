@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KAGOSHIMA MARATHON 2026 - NOIR EDITION</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Noto+Sans+JP:wght@400;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #000;
+            color: #fff;
+            padding-bottom: 100px;
+            word-break: break-all;
+        }
+        .oswald { font-family: 'Oswald', sans-serif; }
+        .tab-active {
+            color: #fff;
+            border-bottom: 2px solid #fff;
+        }
+        .noir-card {
+            background-color: #111;
+            border: 1px solid #333;
+        }
+        .timeline-container {
+            position: relative;
+            margin-left: 10px;
+        }
+        .timeline-line {
+            position: absolute;
+            left: 4px;
+            top: 10px;
+            bottom: 10px;
+            width: 1px;
+            background-color: #444;
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 24px;
+            padding-bottom: 28px;
+        }
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+        .timeline-dot {
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            position: absolute;
+            left: 0.5px;
+            top: 6px;
+            z-index: 10;
+        }
+        .timeline-dot-large {
+            width: 12px;
+            height: 12px;
+            left: -1.5px;
+            top: 4px;
+            box-shadow: 0 0 10px rgba(255,255,255,0.8);
+        }
+        input[type="checkbox"] {
+            appearance: none;
+            background-color: #000;
+            border: 1px solid #555;
+            width: 20px;
+            height: 20px;
+            display: inline-block;
+            position: relative;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        input[type="checkbox"]:checked {
+            background-color: #fff;
+        }
+        input[type="checkbox"]:checked:after {
+            content: '\2714';
+            font-size: 14px;
+            position: absolute;
+            top: -1px;
+            left: 3px;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="p-8 border-b border-zinc-800 bg-black sticky top-0 z-50">
+        <h1 class="oswald text-4xl tracking-tighter leading-none italic text-white text-center">KAGOSHIMA<br>MARATHON 2026</h1>
+        <div class="flex justify-between items-end mt-4">
+            <p class="text-[10px] tracking-[0.3em] uppercase opacity-50 font-bold">Noir Edition</p>
+            <p class="oswald text-xl text-white">02.28 - 03.02</p>
+        </div>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="bg-black/95 backdrop-blur-md sticky top-[137px] z-40 flex justify-around border-b border-zinc-800">
+        <button onclick="showTab('schedule')" id="btn-schedule" class="flex-1 py-4 text-[10px] font-black tracking-widest tab-active uppercase">Schedule</button>
+        <button onclick="showTab('checklist')" id="btn-checklist" class="flex-1 py-4 text-[10px] font-black tracking-widest text-zinc-500 uppercase">Checklist</button>
+        <button onclick="showTab('memo')" id="btn-memo" class="flex-1 py-4 text-[10px] font-black tracking-widest text-zinc-500 uppercase">Tactics</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="p-5 max-w-md mx-auto">
+
+        <!-- Tab: Schedule -->
+        <section id="tab-schedule" class="space-y-12">
+            <!-- Day 1 -->
+            <div>
+                <h2 class="oswald text-2xl mb-6 border-b border-zinc-700 inline-block pr-8 uppercase">Day 01 / Arrival</h2>
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <p class="oswald text-xs opacity-40 mb-1">13:55 - 15:55</p>
+                        <p class="text-sm font-bold">羽田空港 → 鹿児島空港</p>
+                        <p class="text-[10px] text-zinc-400 mt-1 italic">空路。隣の席で寝言を言わないように。</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <p class="oswald text-xs opacity-40 mb-1">16:30 - 17:16</p>
+                        <p class="text-sm font-bold">空港バス（天文館へ）</p>
+                        <p class="text-[10px] text-zinc-400 mt-1 italic">このバスの中が最後の静寂かもしれない。</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <p class="oswald text-xs opacity-40 mb-1">Evening</p>
+                        <p class="text-sm font-bold">参加賞受取（中央公園）</p>
+                        <p class="text-[10px] text-zinc-400 mt-1 italic">ゼッケンは戦士の証。紛失は死を意味する。</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <p class="oswald text-xs opacity-40 mb-1">Check-in</p>
+                        <p class="text-sm font-bold uppercase tracking-widest underline underline-offset-4">宿：M104</p>
+                        <p class="text-[10px] text-zinc-400 mt-1 italic">まずは荷物を置いて、戦闘準備を。</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <p class="oswald text-xs opacity-40 mb-1">Session 01</p>
+                        <p class="text-sm font-black text-white italic">GEKIRUN 決起集会</p>
+                        <p class="text-[10px] text-zinc-400 mt-1 italic">士気を高める。まだ本気を出してはいけない。</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <p class="oswald text-xs opacity-40 mb-1">Recovery</p>
+                        <p class="text-sm font-bold uppercase">風呂 / 入浴</p>
+                        <p class="text-[10px] text-zinc-400 mt-1 italic">明日の42kmを思い、毛穴から清める。</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <p class="oswald text-xs opacity-40 mb-1">21:30 - Session 02</p>
+                        <p class="text-sm font-black text-white italic uppercase tracking-tighter">KRC Party @旬や 吟</p>
+                        <p class="text-[10px] text-zinc-400 mt-1 italic">焼酎の炭酸割りは水分補給ではない。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 2 -->
+            <div>
+                <h2 class="oswald text-2xl mb-6 border-b border-zinc-700 inline-block pr-8 uppercase">Day 02 / Race</h2>
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot timeline-dot-large"></div>
+                        <p class="oswald text-xs opacity-40 mb-1">Main Event</p>
+                        <p class="text-2xl font-black italic text-white uppercase tracking-tighter">Kagoshima Marathon</p>
+                        <p class="text-[10px] text-zinc-400 mt-1 italic">走る理由は、終わった後のビールの為だけでいい。</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <p class="oswald text-xs opacity-40 mb-1">After Care</p>
+                        <p class="text-sm font-bold uppercase">風呂 / アイシング</p>
+                        <p class="text-[10px] text-zinc-400 mt-1 italic">生まれたての小鹿のような足を癒せ。</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <p class="oswald text-xs opacity-40 mb-1">Night Session 1</p>
+                        <p class="text-sm font-black text-white italic">GEKIRUN 打ち上げ</p>
+                        <p class="text-[10px] text-zinc-400 mt-1 italic">完走の喜びを胃袋に流し込む。</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <p class="oswald text-xs opacity-40 mb-1">Night Session 2</p>
+                        <p class="text-sm font-black text-white italic uppercase tracking-tighter">KRC Party</p>
+                        <p class="text-[10px] text-zinc-400 mt-1 italic">もはや足の痛みはアルコールで消せる。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 3 -->
+            <div>
+                <h2 class="oswald text-2xl mb-6 border-b border-zinc-700 inline-block pr-8 uppercase">Day 03 / Final</h2>
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <p class="oswald text-xs opacity-40 mb-1">Morning / Lunch</p>
+                        <p class="text-sm font-bold uppercase">KRC 朝昼ごはん</p>
+                        <p class="text-[10px] text-zinc-400 mt-1 italic">エネルギーの再装填（リロード）。</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <p class="oswald text-xs opacity-40 mb-1">Final Banquet</p>
+                        <p class="text-sm font-black text-white italic uppercase tracking-tighter">KRC Party</p>
+                        <p class="text-[10px] text-zinc-400 mt-1 italic">最後の宴。鹿児島の酒を飲み干せ。</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <p class="oswald text-xs opacity-40 mb-1">14:50 - 15:30</p>
+                        <p class="text-sm font-bold">バス：天文館 → 空港</p>
+                        <p class="text-[10px] text-zinc-400 mt-1 italic">寂しさと共に揺られる40分間。</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <p class="oswald text-xs opacity-40 mb-1">16:40 - 18:20</p>
+                        <p class="text-sm font-bold">鹿児島空港 → 羽田空港</p>
+                        <p class="text-[10px] text-zinc-400 mt-1 italic">さらば桜島、さらば俺たちの筋肉痛。</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <p class="oswald text-xs opacity-40 mb-1">Final Report</p>
+                        <p class="text-lg font-black italic text-white uppercase leading-none tracking-tighter">たっちゃん報告会</p>
+                        <p class="text-[10px] text-zinc-400 mt-2 italic">これを聞くまでが鹿児島マラソンです。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Checklist -->
+        <section id="tab-checklist" class="hidden space-y-6">
+            <div class="noir-card p-6 rounded-none shadow-lg shadow-white/5">
+                <h3 class="oswald text-xl mb-6 tracking-widest border-l-2 border-white pl-3 uppercase">Gear / 大会用</h3>
+                <div class="space-y-6">
+                    <label class="flex items-center space-x-4">
+                        <input type="checkbox">
+                        <span class="text-xs font-bold tracking-widest uppercase">Bib Ticket / 引換券</span>
+                    </label>
+                    <label class="flex items-center space-x-4">
+                        <input type="checkbox">
+                        <span class="text-xs font-bold tracking-widest uppercase">Battle Shoes / シューズ</span>
+                    </label>
+                    <label class="flex items-center space-x-4">
+                        <input type="checkbox">
+                        <span class="text-xs font-bold tracking-widest uppercase">Team Armor / チームT</span>
+                    </label>
+                    <label class="flex items-center space-x-4">
+                        <input type="checkbox">
+                        <span class="text-xs font-bold tracking-widest uppercase">Energy Gel / 補給食</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="noir-card p-6 rounded-none shadow-lg shadow-white/5">
+                <h3 class="oswald text-xl mb-6 tracking-widest border-l-2 border-white pl-3 uppercase">After / 宴会用</h3>
+                <div class="space-y-6">
+                    <label class="flex items-center space-x-4">
+                        <input type="checkbox">
+                        <span class="text-xs font-bold tracking-widest uppercase">Strong Liver / 強い肝臓</span>
+                    </label>
+                    <label class="flex items-center space-x-4">
+                        <input type="checkbox">
+                        <span class="text-xs font-bold tracking-widest uppercase">Charging Gear / 充電器</span>
+                    </label>
+                    <label class="flex items-center space-x-4">
+                        <input type="checkbox">
+                        <span class="text-xs font-bold tracking-widest uppercase">Spare Clothes / 着替え</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Memo -->
+        <section id="tab-memo" class="hidden space-y-6">
+            <div class="noir-card p-6">
+                <h3 class="oswald text-xs mb-3 tracking-[0.3em] opacity-50 uppercase">Tactics / 戦略</h3>
+                <ul class="text-[11px] space-y-5 opacity-80 leading-relaxed">
+                    <li class="flex items-start">
+                        <span class="mr-2">・</span>
+                        <span>マラソンに大事なのは「根性」ではなく「序盤の自制心」である。</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="mr-2">・</span>
+                        <span>30km以降は足ではなく「心」で走れ。</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="mr-2">・</span>
+                        <span>エイドの黒糖は、砂漠におけるオアシスと心得よ。</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="mr-2">・</span>
+                        <span>走り終わった後のビールは、この世で最も美味い液体である。</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="noir-card p-6 border-none bg-zinc-900 shadow-xl text-center py-10">
+                <p class="oswald text-[10px] tracking-[0.4em] opacity-40 uppercase mb-3">Core Value</p>
+                <p class="text-xl font-black italic tracking-tighter text-white uppercase leading-tight">
+                    全員で完走<br>ラブ ＆ ファイト
+                </p>
+                <p class="text-[10px] mt-4 opacity-50 leading-relaxed max-w-[200px] mx-auto">
+                    完走は最低条件ではない。全員が無事に酒の席に揃うことが真のゴールである。
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="fixed bottom-0 w-full bg-black/95 backdrop-blur-md border-t border-zinc-800 p-6 z-50">
+        <div class="flex justify-between items-center max-w-md mx-auto">
+            <div class="flex flex-col">
+                <span class="oswald text-[9px] tracking-widest opacity-40 uppercase">Motto</span>
+                <span class="text-sm font-black italic uppercase text-white">Love & Fight</span>
+            </div>
+            <div class="flex flex-col text-right">
+                <span class="oswald text-[9px] tracking-widest opacity-40 uppercase">Team</span>
+                <span class="text-sm font-black italic uppercase text-white tracking-tighter">GEKIRUN / KRC</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showTab(tabId) {
+            document.getElementById('tab-schedule').classList.add('hidden');
+            document.getElementById('tab-checklist').classList.add('hidden');
+            document.getElementById('tab-memo').classList.add('hidden');
+            
+            document.getElementById('btn-schedule').classList.remove('tab-active');
+            document.getElementById('btn-schedule').classList.add('text-zinc-500');
+            document.getElementById('btn-checklist').classList.remove('tab-active');
+            document.getElementById('btn-checklist').classList.add('text-zinc-500');
+            document.getElementById('btn-memo').classList.remove('tab-active');
+            document.getElementById('btn-memo').classList.add('text-zinc-500');
+
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.add('tab-active');
+            activeBtn.classList.remove('text-zinc-500');
+            
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
